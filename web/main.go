@@ -64,6 +64,8 @@ func build(out string) error {
 		page["lang"] = lang
 		page["root"] = baseURL
 		page["url"] = pageURL(lang)
+		page["shareImage"] = baseURL + "share/" + lang + ".png"
+		page["person"] = person(lang, page)
 		page["languages"] = switcher(lang, langs, pages)
 		var buf bytes.Buffer
 		if err := tpl.Execute(&buf, page); err != nil {
@@ -80,11 +82,82 @@ func build(out string) error {
 			return err
 		}
 	}
-	icon, err := os.ReadFile("favicon.svg")
+	static := []string{"favicon.svg"}
+	for _, lang := range langs {
+		static = append(static, "share/"+lang+".png")
+	}
+	for _, f := range static {
+		if err := copyFile(f, filepath.Join(out, f)); err != nil {
+			return err
+		}
+	}
+	robots := "User-agent: *\nAllow: /\n\nSitemap: " + baseURL + "sitemap.xml\n"
+	if err := os.WriteFile(filepath.Join(out, "robots.txt"), []byte(robots), 0o644); err != nil {
+		return err
+	}
+	return os.WriteFile(filepath.Join(out, "sitemap.xml"), []byte(sitemap(langs)), 0o644)
+}
+
+func copyFile(from, to string) error {
+	raw, err := os.ReadFile(from)
 	if err != nil {
 		return err
 	}
-	return os.WriteFile(filepath.Join(out, "favicon.svg"), icon, 0o644)
+	if err := os.MkdirAll(filepath.Dir(to), 0o755); err != nil {
+		return err
+	}
+	return os.WriteFile(to, raw, 0o644)
+}
+
+// sitemap lists every language, each with links to its translations.
+func sitemap(langs []string) string {
+	var alternates, b strings.Builder
+	for _, l := range langs {
+		fmt.Fprintf(&alternates, "    <xhtml:link rel=\"alternate\" hreflang=%q href=%q/>\n", l, pageURL(l))
+	}
+	fmt.Fprintf(&alternates, "    <xhtml:link rel=\"alternate\" hreflang=\"x-default\" href=%q/>\n", baseURL)
+	b.WriteString(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+`)
+	for _, l := range langs {
+		fmt.Fprintf(&b, "  <url>\n    <loc>%s</loc>\n%s  </url>\n", pageURL(l), alternates.String())
+	}
+	b.WriteString("</urlset>\n")
+	return b.String()
+}
+
+// person is the structured data (schema.org) that tells search engines who the site is about.
+func person(lang string, page map[string]any) map[string]any {
+	return map[string]any{
+		"@context":    "https://schema.org",
+		"@type":       "ProfilePage",
+		"url":         pageURL(lang),
+		"inLanguage":  lang,
+		"name":        page["title"],
+		"description": page["description"],
+		"mainEntity": map[string]any{
+			"@type":         "Person",
+			"@id":           baseURL + "#person",
+			"name":          page["name"],
+			"alternateName": "Pablo Braulio",
+			"url":           baseURL,
+			"jobTitle":      "Senior Backend Go Developer",
+			"worksFor":      map[string]any{"@type": "Organization", "name": "Schwarz IT Barcelona"},
+			"address": map[string]any{
+				"@type":           "PostalAddress",
+				"addressLocality": "Sabadell",
+				"addressRegion":   "Barcelona",
+				"addressCountry":  "ES",
+			},
+			"knowsAbout":    []string{"Go", "Distributed systems", "Microservices", "Kubernetes", "Domain-driven design", "Hexagonal architecture", "Event-driven architecture", "PostgreSQL", "NATS", "gRPC"},
+			"knowsLanguage": []string{"es", "ca", "en"},
+			"sameAs": []string{
+				"https://www.linkedin.com/in/pablobraulio",
+				"https://github.com/bruli",
+				"https://github.com/bruli-lab",
+			},
+		},
+	}
 }
 
 // pageURL is the public address of a language.

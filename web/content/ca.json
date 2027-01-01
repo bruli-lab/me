@@ -1,6 +1,8 @@
 {
   "languageName": "Català",
-  "title": "Pablo Braulio, backend en Go",
+  "title": "Pablo Braulio · Desenvolupador backend sènior en Go · Barcelona",
+  "description": "Desenvolupador backend sènior en Go a Barcelona, amb més de 20 anys d'experiència. Sistemes distribuïts, Kubernetes, DDD i open source. Remot o híbrid.",
+  "locale": "ca_ES",
   "name": "Pablo Braulio Escribá",
   "nav": {
     "experience": "Experiència",

@@ -4,14 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{.title}}</title>
-<meta name="description" content="{{.hero.lead}}">
+<meta name="description" content="{{.description}}">
 <link rel="canonical" href="{{.url}}">
 {{range .languages}}<link rel="alternate" hreflang="{{.Code}}" href="{{.URL}}">
 {{end}}<link rel="alternate" hreflang="x-default" href="{{.root}}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="{{.name}}">
+<meta property="og:locale" content="{{.locale}}">
 <meta property="og:title" content="{{.title}}">
-<meta property="og:description" content="{{.hero.heading}}">
+<meta property="og:description" content="{{.description}}">
 <meta property="og:url" content="{{.url}}">
+<meta property="og:image" content="{{.shareImage}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{.name}}. {{.hero.heading}}">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{{.person}}</script>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
 <style>
