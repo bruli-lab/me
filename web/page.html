@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="{{.lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{.title}}</title>
+<meta name="description" content="{{.hero.lead}}">
+<link rel="canonical" href="{{.url}}">
+{{range .languages}}<link rel="alternate" hreflang="{{.Code}}" href="{{.URL}}">
+{{end}}<link rel="alternate" hreflang="x-default" href="{{.root}}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{.title}}">
+<meta property="og:description" content="{{.hero.heading}}">
+<meta property="og:url" content="{{.url}}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#b9dfd0,#10302a);--bg:light-dark(#ffffff,#0d211d);--panel:light-dark(#e3f2ec,#15352e);
+--ink:light-dark(#0f2a22,#e6f4ee);--soft:light-dark(#3d5a50,#a9c8bc);--line:light-dark(#0f2a2233,#e6f4ee33);
+--blue:light-dark(#1f3fa8,#1d3a98);--link:light-dark(#1f3fa8,#a9bdff);--red:light-dark(#c8371f,#ff7a5f);--btn:#c8371f;--pipe:light-dark(#2b2f36,#93a7b3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,4.6vw,52px)}h2{font-size:clamp(32px,4vw,46px)}h3{font-size:28px}
+p{margin:0;max-width:66ch}a{color:var(--link);text-underline-offset:3px}ul,dl,dd,figure{margin:0;padding:0}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(44px,6vw,88px);padding-inline:max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.sky{background:var(--sky)}.panel{background:var(--panel)}
+.blue{background:var(--blue);color:#fff}.blue a{color:#fff}
+nav{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}
+nav a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}nav a:hover{text-decoration:underline}
+nav strong{font:700 20px Gabarito,sans-serif;margin-right:auto}
+.langs{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden;margin-left:8px}
+.langs>*{display:flex;align-items:center;justify-content:center;width:44px;min-height:40px;font:600 15px Figtree,sans-serif;text-transform:uppercase}
+.langs b{background:var(--ink);color:var(--sky)}.langs a:hover{background:var(--bg);text-decoration:none}.langs a:focus-visible{outline-offset:-4px}
+.top{padding-block:12px clamp(28px,4vw,56px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;margin-top:16px}
+.hero>div{display:grid;gap:20px}.hero svg{display:block;width:100%;height:auto;max-height:520px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--btn);color:#fff;font:600 17px Figtree,sans-serif;text-decoration:none;border:2px solid var(--btn);cursor:pointer}
+.btn.alt{background:none;color:inherit;border-color:currentColor}
+.pic{background:var(--sky);border-radius:14px;padding:20px 20px 0}.pic svg{display:block;width:100%;height:auto}
+.demo{background:var(--panel);border-radius:14px;padding:16px 20px;display:grid;gap:4px}
+.demo .row{display:flex;flex-wrap:wrap;gap:0 20px;align-items:center}
+.demo label{display:inline-flex;gap:8px;align-items:center;min-height:44px}
+.demo .m{flex:1 1 250px}.demo input[type=range]{flex:1;min-height:44px;accent-color:var(--btn)}.demo input[type=checkbox]{width:20px;height:20px;accent-color:var(--btn)}
+.demo output{font-weight:600}#say{font-size:19px;min-height:3.1em;display:block}
+.small{font-size:15px;color:var(--soft)}
+.links{display:flex;flex-wrap:wrap;gap:0 24px}.links a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.stack{display:grid;gap:18px;align-content:start}
+.pts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:40px}.pts dt,.k dt,.sk dt{font-weight:600}
+.flow{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px;margin-top:36px}
+.flow li{border-top:4px solid var(--link);padding-top:14px;position:relative;display:flex;flex-direction:column;gap:6px;font-size:16px}
+.flow li::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--red)}
+.flow b{font:700 24px Gabarito,sans-serif}.flow a{margin-top:auto;min-height:44px;display:inline-flex;align-items:center;font-weight:600}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}.pair svg{width:100%;height:220px;border-radius:14px;display:block}
+.layers{display:grid;gap:6px}.layers div{display:flex;flex-wrap:wrap;gap:0 16px;justify-content:space-between;background:var(--bg);padding:12px 18px;border-radius:8px}.layers dt{font-weight:600}
+.nodes{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}.nodes i{height:56px;border-radius:8px;background:var(--blue);position:relative}.nodes i::after{content:"";position:absolute;right:14px;top:22px;width:12px;height:12px;border-radius:50%;background:#7be0b0}
+.stats{display:flex;flex-wrap:wrap;gap:20px 56px}.big{font-size:clamp(44px,6vw,72px);display:block;font-weight:700}
+.more{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:20px 32px}.more a{font-weight:600;font-size:18px;display:inline-flex;min-height:44px;align-items:center}
+.job{display:grid;grid-template-columns:11em minmax(0,1fr) minmax(0,2fr);gap:8px 32px;padding-block:26px;border-top:1px solid var(--line)}
+.job h3{font-size:24px}.job ul{padding-left:20px;margin-top:10px}.job li{margin-top:6px;max-width:64ch}
+.k>div{padding-block:12px;border-top:1px solid var(--line)}.k{margin-top:16px}
+.sk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(28px,5vw,72px);margin-top:32px}.sk dl{display:grid;grid-template-columns:1fr 1fr;gap:20px 32px}
+.sk .big{font-size:clamp(88px,13vw,170px);line-height:.9;color:var(--link)}
+.addr{font:700 clamp(25px,5vw,52px)/1.2 Gabarito,sans-serif;overflow-wrap:anywhere}
+.drop{opacity:0}.on .drop{opacity:1;animation:fall 1s linear infinite}.on .drop:nth-child(2){animation-delay:.35s}.on .drop:nth-child(3){animation-delay:.7s}
+.msg{animation:go 3.6s linear infinite}.msg:nth-child(2){animation-delay:-1.2s}.msg:nth-child(3){animation-delay:-2.4s}@keyframes go{to{transform:translateX(200px)}}
+@keyframes fall{from{transform:translateY(0)}to{transform:translateY(54px)}}
+@media(max-width:1000px){.flow{grid-template-columns:minmax(0,1fr)}.flow li{border-top:0;border-left:4px solid var(--link);padding:0 0 8px 22px}.flow li::before{top:6px;left:-10px}.pts{grid-template-columns:1fr 1fr}.job{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){nav{row-gap:4px}nav strong{flex:1 0 calc(100% - 190px)}nav>a{order:1}}
+@media(max-width:640px){.hero,.two,.pair,.sk,.sk dl{grid-template-columns:minmax(0,1fr)}nav strong{font-size:18px}nav{column-gap:10px}nav>a{font-size:15px}}
+@media(max-width:420px){.pts{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.on .drop,.msg{animation:none}.msg:nth-child(2){transform:translateX(100px)}.msg:nth-child(3){transform:translateX(200px)}}
+[hidden]{display:none}
+@media(min-width:1001px){.more{grid-template-columns:repeat(5,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="band sky top"><div class="in">
+<nav><strong>{{.name}}</strong><a href="#experience">{{.nav.experience}}</a><a href="#skills">{{.nav.skills}}</a><a href="#projects">{{.nav.projects}}</a><a href="#contact">{{.nav.contact}}</a>{{with .languages}}<span class="langs">{{range .}}{{if .Current}}<b aria-current="true" title="{{.Name}}">{{.Code}}</b>{{else}}<a href="{{.Href}}" hreflang="{{.Code}}" lang="{{.Code}}" title="{{.Name}}" aria-label="{{.Name}}">{{.Code}}</a>{{end}}{{end}}</span>{{end}}</nav>
+<div class="hero">
+<div>
+<h1>{{.hero.heading}}</h1>
+<p>{{.hero.lead}}</p>
+<p>{{.hero.where}}</p>
+<div class="acts"><a class="btn" href="#experience">{{.hero.cta}}</a><a class="btn alt" href="#contact">{{.hero.mail}}</a></div>
+</div>
+<div>
+<svg viewBox="0 0 520 440" role="img" aria-label="{{.hero.picture}}">
+<defs><linearGradient id="hx" x1="0" x2="1" y2="1"><stop stop-color="#4f74e0"/><stop offset="1" stop-color="#1b3590"/></linearGradient></defs>
+<g fill="none" stroke="var(--pipe)" stroke-width="4"><path d="M260 130V150H80V190M260 130V150H440V190M80 250V350M440 250V350M260 214V300"/></g>
+<rect x="126" y="206" width="268" height="36" rx="18" fill="#8d2211"/><rect x="126" y="199" width="268" height="36" rx="18" fill="#c8371f"/>
+<g fill="#ffe08a"><circle class="msg" cx="160" cy="217" r="7"/><circle class="msg" cx="160" cy="217" r="7"/><circle class="msg" cx="160" cy="217" r="7"/></g>
+<g transform="translate(36 340)"><path d="M0 14V62A44 14 0 0 0 88 62V14Z" fill="#9fe0c3"/><path d="M58 24V74A44 14 0 0 0 88 62V14Q80 22 58 24Z" fill="#5fb592"/><ellipse cx="44" cy="14" rx="44" ry="14" fill="#c9f2e0"/><path d="M0 38A44 14 0 0 0 88 38" fill="none" stroke="#5fb592" stroke-width="3"/></g><g transform="translate(396 340)"><path d="M0 14V62A44 14 0 0 0 88 62V14Z" fill="#b9c8ff"/><path d="M58 24V74A44 14 0 0 0 88 62V14Q80 22 58 24Z" fill="#8298e6"/><ellipse cx="44" cy="14" rx="44" ry="14" fill="#dbe3ff"/><path d="M0 38A44 14 0 0 0 88 38" fill="none" stroke="#8298e6" stroke-width="3"/></g>
+<g font-family="Figtree,sans-serif" font-size="20" font-weight="600" fill="#fff"><g transform="translate(260 78)"><path d="M0-62L60-31V31L0 62-60 31V-31Z" fill="#14296f" transform="translate(0 12)"/><path d="M0-62L60-31V31L0 62-60 31V-31Z" fill="url(#hx)"/><path d="M0-62L60-31 0 0-60-31Z" fill="#fff" opacity=".13"/><path d="M0 0L60-31V31L0 62Z" fill="#0a1a55" opacity=".28"/><text y="7" text-anchor="middle">{{.hero.api}}</text></g><g transform="translate(80 212)"><path d="M0-62L60-31V31L0 62-60 31V-31Z" fill="#14296f" transform="translate(0 12)"/><path d="M0-62L60-31V31L0 62-60 31V-31Z" fill="url(#hx)"/><path d="M0-62L60-31 0 0-60-31Z" fill="#fff" opacity=".13"/><path d="M0 0L60-31V31L0 62Z" fill="#0a1a55" opacity=".28"/><text y="7" text-anchor="middle">{{.hero.service}}</text></g><g transform="translate(440 212)"><path d="M0-62L60-31V31L0 62-60 31V-31Z" fill="#14296f" transform="translate(0 12)"/><path d="M0-62L60-31V31L0 62-60 31V-31Z" fill="url(#hx)"/><path d="M0-62L60-31 0 0-60-31Z" fill="#fff" opacity=".13"/><path d="M0 0L60-31V31L0 62Z" fill="#0a1a55" opacity=".28"/><text y="7" text-anchor="middle">{{.hero.service}}</text></g><g transform="translate(260 340)"><path d="M0-62L60-31V31L0 62-60 31V-31Z" fill="#14296f" transform="translate(0 12)"/><path d="M0-62L60-31V31L0 62-60 31V-31Z" fill="url(#hx)"/><path d="M0-62L60-31 0 0-60-31Z" fill="#fff" opacity=".13"/><path d="M0 0L60-31V31L0 62Z" fill="#0a1a55" opacity=".28"/><text y="7" text-anchor="middle">{{.hero.service}}</text></g>
+<text x="260" y="188" text-anchor="middle" fill="var(--ink)">{{.hero.events}}</text></g>
+</svg>
+</div>
+</div>
+</div></header>
+<main>
+{{with .experience}}
+<section class="band" id="experience"><div class="in">
+<h2 style="margin-bottom:32px">{{.heading}}</h2>
+{{range .jobs}}<article class="job"><p>{{.when}}</p><div><h3>{{.who}}</h3><p>{{.role}}</p></div><div><p>{{.text}}</p>{{if .points}}<ul>{{range .points}}<li>{{.}}</li>{{end}}</ul>{{end}}</div></article>{{end}}
+<div class="pair" style="margin-top:36px"><div><h3>{{.otherHeading}}</h3><dl class="k">{{range .other}}<div><dt>{{.t}}</dt><dd>{{.d}}</dd></div>{{end}}</dl></div>
+<div><h3>{{.educationHeading}}</h3><dl class="k">{{range .education}}<div><dt>{{.t}}</dt><dd>{{.d}}</dd></div>{{end}}</dl></div></div>
+</div></section>
+{{end}}
+{{with .skills}}
+<section class="band panel" id="skills"><div class="in"><h2>{{.heading}}</h2>
+<div class="sk"><div class="stack"><span class="big">{{.first.t}}</span><p>{{.first.d}}</p></div><dl>{{range .groups}}<div><dt>{{.t}}</dt><dd>{{.d}}</dd></div>{{end}}</dl></div></div></section>
+{{end}}
+{{with .projects}}
+<section class="band blue" id="projects"><div class="in">
+<h2>{{.heading}}</h2>
+{{with .stowmark}}
+<div class="two" style="margin-top:36px">
+<div class="stack"><h3 class="big">{{.name}}</h3><p><strong>{{.tag}}</strong></p><p>{{.text}}</p><div class="links">{{range .links}}<a href="{{.u}}">{{.t}}</a>{{end}}</div></div>
+<svg viewBox="0 0 520 330" role="img" aria-label="{{.figure}}" style="width:100%;height:auto" font-family="Figtree,sans-serif" font-size="20" font-weight="600" fill="#fff">
+<text x="0" y="22">{{.monday}}</text><text x="520" y="22" text-anchor="end">{{.tuesday}}</text>
+<g fill="none" stroke="#ffffff99" stroke-width="3"><path d="M35 92C35 160 82 150 82 224M107 92C107 160 200 150 200 224M179 92C179 160 318 150 318 224M341 92C341 160 82 150 82 224M413 92C413 160 200 150 200 224"/><path d="M485 92C485 160 436 150 436 224" stroke="#ffb3a2"/></g>
+<g id="f"><path d="M6 36H50L64 50V92H6Z" fill="#9fe0c3"/><path d="M78 36H122L136 50V92H78Z" fill="#ffe08a"/><path d="M150 36H194L208 50V92H150Z" fill="#b9c8ff"/><path d="M312 36H356L370 50V92H312Z" fill="#9fe0c3"/><path d="M384 36H428L442 50V92H384Z" fill="#ffe08a"/><path d="M456 36H500L514 50V92H456Z" fill="#ff8a70"/></g>
+<rect y="212" width="520" height="84" rx="12" fill="#14296f"/>
+<rect x="38" y="226" width="88" height="56" rx="6" fill="#9fe0c3"/><rect x="156" y="226" width="88" height="56" rx="6" fill="#ffe08a"/><rect x="274" y="226" width="88" height="56" rx="6" fill="#b9c8ff"/><rect x="392" y="226" width="88" height="56" rx="6" fill="#ff8a70"/>
+<text y="324">{{.store}}</text><text x="520" y="324" text-anchor="end" font-weight="400">{{.stored}}</text>
+</svg></div>
+<dl class="pts">{{range .points}}<div><dt>{{.t}}</dt><dd>{{.d}}</dd></div>{{end}}</dl>
+{{end}}
+</div></section>
+<section class="band"><div class="in">
+<h2>{{.water.name}}</h2>
+<div class="two" style="margin-top:36px"><div class="pic"><svg id="scene" viewBox="0 0 520 440" role="img" aria-label="{{$.demo.picture}}">
+<defs>
+<linearGradient id="gl" x1="0" x2="1"><stop stop-color="#4f74e0"/><stop offset="1" stop-color="#1b3590"/></linearGradient>
+<linearGradient id="tr" x1="0" x2="1"><stop stop-color="#a4714a"/><stop offset="1" stop-color="#5b3823"/></linearGradient>
+<clipPath id="pc"><path id="pp" d="M8 62C-6 40 14 22 34 26 38 4 70-4 86 12 104-6 138 2 140 24 164 18 180 44 164 62 150 74 24 74 8 62Z"/></clipPath>
+<symbol id="pad" viewBox="0 0 176 76" overflow="visible"><use href="#pp" fill="#2f8a55"/><g clip-path="url(#pc)"><path d="M-4 50C30 64 60 44 92 56S150 50 180 34V80H-4Z" fill="#1c6040"/><path d="M14 40C20 28 34 28 42 32 46 14 68 8 82 20 70 20 58 26 54 38 40 34 26 36 14 40ZM96 22C108 10 126 12 132 26 120 22 106 24 96 30Z" fill="#6fbf7c"/></g></symbol>
+</defs>
+<circle id="sun" cx="400" cy="92" r="52" fill="#fff3c9"/>
+<path d="M0 352C70 300 120 322 180 300S330 318 390 292 480 300 520 280V440H0Z" fill="#7fbba5" opacity=".55"/>
+<rect y="404" width="520" height="36" rx="6" fill="#80553a"/><rect y="404" width="520" height="9" rx="4" fill="#a87552"/>
+<ellipse cx="250" cy="409" rx="160" ry="7" fill="#4c2f1e" opacity=".6"/>
+<path d="M214 322C236 292 220 268 190 246 158 222 160 184 196 164 226 148 250 130 246 96L266 96C274 140 252 166 222 184 200 198 204 214 228 232 268 260 280 290 296 322Z" fill="url(#tr)"/>
+<path d="M206 196C170 190 140 192 108 182L110 172C142 180 176 176 210 180ZM236 238C280 226 316 228 350 212L354 222C324 240 284 242 248 254Z" fill="#6d452c"/>
+<path d="M214 322C200 320 190 324 180 330H330C318 322 306 322 296 318 270 312 236 312 214 322Z" fill="#6d452c"/>
+<use href="#pad" x="44" y="118" width="164" height="72"/><use href="#pad" x="284" y="152" width="176" height="76"/><use href="#pad" x="216" y="106" width="130" height="56"/><use href="#pad" x="168" y="34" width="176" height="76"/>
+<path id="soil" d="M122 336C150 320 350 320 382 336Z" fill="#5a3b28"/>
+<path d="M104 334H398L392 352H110ZM118 352H384L364 394H138Z" fill="url(#gl)"/><path d="M104 334H398L396 340H106Z" fill="#8fa8f2"/><path d="M118 352H384L381 359H121Z" fill="#142a75" opacity=".6"/>
+<path d="M148 394H180L176 406H152ZM322 394H354L350 406H326Z" fill="#142a75"/>
+<path d="M132 300V344" stroke="var(--pipe)" stroke-width="9"/><path d="M132 302C132 262 96 262 62 272" fill="none" stroke="var(--pipe)" stroke-width="4"/>
+<rect x="18" y="252" width="52" height="38" rx="5" fill="#17202a"/><rect x="26" y="260" width="24" height="18" rx="2" fill="#c9d3d8"/><circle cx="60" cy="282" r="3.5" fill="#ff7a5f"/>
+<path d="M500 404V262H368V276" fill="none" stroke="var(--pipe)" stroke-width="8" stroke-linejoin="round"/><rect x="484" y="312" width="32" height="40" rx="5" fill="#c8371f"/><circle cx="500" cy="332" r="8" fill="#fff"/>
+<g fill="#2b7fe0"><path class="drop" d="M368 278q7 10 0 14q-7-4 0-14"/><path class="drop" d="M368 278q7 10 0 14q-7-4 0-14"/><path class="drop" d="M368 278q7 10 0 14q-7-4 0-14"/></g>
+<g id="rainy" stroke="#2b7fe0" stroke-width="3" stroke-linecap="round" hidden><path d="M40 30l-10 28M110 60l-10 28M150 10l-10 28M380 20l-10 28M440 70l-10 28M490 24l-10 28M480 160l-10 28M30 110l-10 28M350 104l-10 28"/></g>
+<g font-family="Figtree,sans-serif" font-size="19" font-weight="600" fill="var(--ink)"><text x="8" y="240">{{$.demo.sensor}}</text><text x="514" y="250" text-anchor="end">{{$.demo.valve}}</text></g>
+</svg></div>
+<div class="stack"><p>{{.water.text}}</p>
+<div class="demo">
+<div class="row"><label class="m" for="wet">{{$.demo.moisture}} <input id="wet" type="range" min="10" max="90" value="36"><output id="pct" for="wet">36%</output></label>
+<label><input id="night" type="checkbox">{{$.demo.night}}</label><label><input id="rain" type="checkbox">{{$.demo.rain}}</label></div>
+<output id="say" for="wet night rain">{{$.demo.results.dry}}</output>
+<p class="small">{{$.demo.note}}</p>
+</div></div></div>
+<ol class="flow" style="padding:0;margin-bottom:0">{{range .water.flow}}<li><b>{{.t}}</b><span>{{.d}}</span>{{if .u}}<a href="{{.u}}">{{.l}}</a>{{end}}</li>{{end}}</ol>
+</div></section>
+<section class="band panel"><div class="in pair">
+<article class="stack">
+<svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="560" height="220" fill="#c8371f"/><g><circle cx="330" cy="116" r="92" fill="#8d2211"/><circle cx="330" cy="108" r="92" fill="#15191d"/><g fill="none" stroke="#3b434a" stroke-width="2"><circle cx="330" cy="108" r="80"/><circle cx="330" cy="108" r="68"/><circle cx="330" cy="108" r="56"/><circle cx="330" cy="108" r="44"/></g><path d="M330 108L394 42A92 92 0 0 1 414 70Z" fill="#fff" opacity=".16"/><circle cx="330" cy="108" r="32" fill="#ffe08a"/><circle cx="330" cy="108" r="5" fill="#15191d"/></g><rect x="146" y="24" width="176" height="176" fill="#8d2211"/><rect x="140" y="18" width="176" height="176" fill="#b9dfd0"/><circle cx="228" cy="92" r="42" fill="#fff3c9"/><path d="M140 140C180 104 210 150 250 122S300 120 316 104V194H140Z" fill="#1f3fa8"/><path d="M140 166C190 140 240 184 316 150V194H140Z" fill="#14296f"/></svg>
+<h3>{{.records.name}}</h3><p>{{.records.text}}</p><p class="small" style="margin-top:auto;min-height:44px;display:flex;align-items:center">{{.records.private}}</p>
+</article>
+<article class="stack">
+<svg viewBox="0 0 560 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="560" height="220" fill="#2f8a55"/><path d="M0 170C120 120 260 190 560 120V220H0Z" fill="#1c6040"/><rect x="196" y="26" width="168" height="230" rx="22" fill="#0f2a22"/><rect x="204" y="34" width="152" height="220" rx="15" fill="#fff"/><path d="M204 49a15 15 0 0 1 15-15H341a15 15 0 0 1 15 15V136H204Z" fill="#b9dfd0"/><path d="M272 122C284 104 266 96 274 72H284C282 94 298 104 294 122Z" fill="#6d452c"/><use href="#pad" x="238" y="46" width="84" height="36"/><use href="#pad" x="222" y="76" width="58" height="25"/><use href="#pad" x="284" y="82" width="58" height="25"/><path d="M252 122H314L306 136H260Z" fill="#1f3fa8"/><circle cx="224" cy="158" r="8" fill="#2f8a55"/><path d="M220 158l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/><rect x="240" y="153" width="92" height="10" rx="5" fill="#a9c8bc"/><circle cx="224" cy="184" r="8" fill="#2f8a55"/><path d="M220 184l3 3 5-6" stroke="#fff" stroke-width="2" fill="none"/><rect x="240" y="179" width="70" height="10" rx="5" fill="#a9c8bc"/><circle cx="224" cy="210" r="7" fill="none" stroke="#c8371f" stroke-width="2"/><rect x="240" y="205" width="84" height="10" rx="5" fill="#f0b5a8"/></svg>
+<h3>{{.bonsai.name}}</h3><p>{{.bonsai.text}}</p><div class="links" style="margin-top:auto"><a href="{{.bonsai.url}}">{{.code}}</a></div>
+</article>
+</div></section>
+<section class="band sky"><div class="in two">
+<div class="stack"><h2>{{.cluster.name}}</h2><p>{{.cluster.text}}</p></div>
+<div><dl class="layers">{{range .cluster.layers}}<div><dt>{{.t}}</dt><dd>{{.d}}</dd></div>{{end}}</dl><div class="nodes" aria-hidden="true"><i></i><i></i><i></i></div><p style="margin-top:8px;font-weight:600">{{.cluster.nodes}}</p></div>
+</div></section>
+<section class="band"><div class="in">
+<div class="two"><div class="stack"><h2>{{.hooks.name}}</h2><p>{{.hooks.text}}</p><div class="links"><a href="{{.hooks.url}}">{{.code}}</a></div></div>
+<div class="stats">{{range .hooks.stats}}<div><span class="big">{{.n}}</span>{{.t}}</div>{{end}}</div></div>
+<h3 style="margin:56px 0 12px">{{.moreHeading}}</h3>
+<div class="more">{{range .more}}<div><a href="{{.u}}">{{.n}}</a><p>{{.d}}</p></div>{{end}}</div>
+</div></section>
+{{end}}
+</main>
+{{with .contact}}
+<footer class="band blue" id="contact"><div class="in stack"><h2>{{.heading}}</h2><p>{{.text}}</p>
+<p class="addr" id="addr" style="max-width:none">{{.email}}</p>
+<div class="acts"><a class="btn" href="mailto:{{.email}}">{{$.hero.mail}}</a><button class="btn alt" id="copy" type="button">{{.copy}}</button></div>
+<div class="links"><a href="https://github.com/bruli-lab">GitHub, bruli-lab</a><a href="https://github.com/bruli">GitHub, bruli</a><a href="https://www.linkedin.com/in/pablobraulio">LinkedIn</a></div>
+</div></footer>
+{{end}}
+<script>
+{
+const T={{.demo.results}},C={{.contact.copied}},$=i=>document.getElementById(i);
+const draw=()=>{
+  const m=+$('wet').value,r=$('rain').checked,n=$('night').checked;
+  const k=r?'rain':m>60?'wet':m<40?'dry':n?'night':'model';
+  $('pct').textContent=m+'%';$('say').textContent=T[k];
+  $('scene').classList.toggle('on',k==='dry');
+  $('rainy').toggleAttribute('hidden',!r);
+  $('sun').setAttribute('fill',n?'#dfe6ff':'#fff3c9');$('sun').setAttribute('r',n?34:52);
+  $('soil').setAttribute('fill',`hsl(22 40% ${48-m*.35}%)`);
+};
+for(const i of['wet','night','rain'])$(i).addEventListener('input',draw);
+draw();
+$('copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText($('addr').textContent);$('copy').textContent=C}
+  catch{getSelection().selectAllChildren($('addr'))}
+});
+}
+</script>
+</body>
+</html>

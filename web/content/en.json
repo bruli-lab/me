@@ -1,0 +1,315 @@
+{
+  "languageName": "English",
+  "title": "Pablo Braulio, Go backend",
+  "name": "Pablo Braulio Escribá",
+  "nav": {
+    "experience": "Experience",
+    "skills": "Skills",
+    "projects": "Projects",
+    "contact": "Contact"
+  },
+  "hero": {
+    "heading": "Senior Go backend developer, specialised in distributed systems",
+    "lead": "I'm Pablo Braulio, and I have more than 20 years of experience. I currently build the database services of STACKIT, the cloud platform of Schwarz Group. I design decoupled, testable and maintainable software, with hexagonal architecture, DDD and event-driven systems.",
+    "where": "Sabadell, Barcelona. Remote or hybrid.",
+    "cta": "See my experience",
+    "mail": "Get in touch",
+    "picture": "Illustration of a backend: an API, services that share events, and their databases",
+    "api": "API",
+    "service": "Service",
+    "events": "Events"
+  },
+  "demo": {
+    "picture": "Illustration of a bonsai in a blue glazed pot, with a soil sensor and a watering pipe",
+    "sensor": "ESP32 soil sensor",
+    "valve": "Raspberry Pi valve",
+    "moisture": "Soil moisture",
+    "night": "Night",
+    "rain": "Raining",
+    "note": "Move the slider. These are the main rules of my irrigation service, simplified.",
+    "results": {
+      "rain": "No watering. It is raining.",
+      "wet": "No watering. The soil is wet enough.",
+      "model": "The predictive model decides, from how fast the soil will dry.",
+      "night": "No watering until the morning.",
+      "dry": "Water now, for 20 seconds."
+    }
+  },
+  "projects": {
+    "heading": "Personal projects",
+    "code": "Source code",
+    "site": "Website",
+    "stowmark": {
+      "name": "Stowmark",
+      "tag": "Open source, Apache 2.0",
+      "text": "A command-line backup tool written in Go. It takes snapshots of your directories and stores each file only once, however many snapshots contain it. It is under active development.",
+      "figure": "Two snapshots of a folder, sharing the files that did not change",
+      "monday": "Monday's snapshot",
+      "tuesday": "Tuesday's snapshot",
+      "store": "Repository",
+      "stored": "Six files in the snapshots, four stored",
+      "points": [
+        {
+          "t": "Where you want it",
+          "d": "Local disk, SSH, SMB, WebDAV, S3 or Google Cloud Storage."
+        },
+        {
+          "t": "Private",
+          "d": "Optional encryption on your side, before anything is uploaded, with key rotation."
+        },
+        {
+          "t": "Hard to lose",
+          "d": "Retention policies, integrity checks and optional WORM storage, so a backup cannot be changed or deleted early."
+        },
+        {
+          "t": "A whole product",
+          "d": "Linux and Windows builds, Debian packages, a container image, a terminal console and an observability stack."
+        }
+      ],
+      "links": [
+        {
+          "t": "Website",
+          "u": "https://stowmark.dev"
+        },
+        {
+          "t": "Source code",
+          "u": "https://github.com/bruli-lab/stowmark"
+        },
+        {
+          "t": "Terminal console",
+          "u": "https://github.com/bruli-lab/stowmark-console"
+        },
+        {
+          "t": "Observability stack",
+          "u": "https://github.com/bruli-lab/stowmark-observability"
+        }
+      ]
+    },
+    "water": {
+      "name": "Smart irrigation for bonsai",
+      "text": "A distributed system, from the sensor in the soil to the decision to open a valve. Every 15 minutes it checks each zone and works out whether it needs water, and for how long. If a sensor fails, it falls back to a safety watering.",
+      "flow": [
+        {
+          "t": "Sense",
+          "d": "ESP32 sensors, on a circuit board I designed, measure soil moisture and temperature.",
+          "l": "",
+          "u": ""
+        },
+        {
+          "t": "Collect",
+          "d": "A pipeline takes events from NATS and weather forecasts, and stores them in InfluxDB.",
+          "l": "Data pipeline",
+          "u": "https://github.com/bruli-lab/waterSystem-data-pipeline"
+        },
+        {
+          "t": "Decide",
+          "d": "A Go service applies the rules and a predictive model of how the soil will dry, which is retrained automatically.",
+          "l": "Decision service",
+          "u": "https://github.com/bruli-lab/waterSystem-ml"
+        },
+        {
+          "t": "Water",
+          "d": "A Raspberry Pi controller in Go runs the zones, the schedules and the fertiliser.",
+          "l": "Controller",
+          "u": "https://github.com/bruli-lab/raspberryWaterSystem"
+        },
+        {
+          "t": "Explain",
+          "d": "A daily report and a read-only MCP server, to ask Claude what happened with the watering.",
+          "l": "Agent",
+          "u": "https://github.com/bruli-lab/watersystem-agent"
+        }
+      ]
+    },
+    "records": {
+      "name": "myRecordCollection",
+      "text": "A web application in Go and PostgreSQL to manage a record collection, with user accounts and a catalogue integrated with MusicBrainz and Discogs. It has OpenTelemetry traces, functional tests and mutation testing, and runs on my own cluster.",
+      "private": "Private repository"
+    },
+    "bonsai": {
+      "name": "bonsaiKeeper",
+      "text": "A web application in Go and PostgreSQL to look after a bonsai collection from the phone: inventory, photos, care plans, reminders and the history of each tree. It uses the Claude API to suggest a diagnosis from photos.",
+      "url": "https://github.com/bruli-lab/bonsaikeeper"
+    },
+    "cluster": {
+      "name": "The cluster behind my applications",
+      "text": "A high-availability K3s cluster with three nodes, in which I run my own projects. I install it with Ansible and deploy with GitOps.",
+      "nodes": "Three K3s nodes",
+      "layers": [
+        {
+          "t": "Deployment",
+          "d": "Argo CD"
+        },
+        {
+          "t": "Secrets",
+          "d": "HashiCorp Vault"
+        },
+        {
+          "t": "Storage",
+          "d": "Longhorn"
+        },
+        {
+          "t": "Observability",
+          "d": "Prometheus, Grafana, Loki, Tempo"
+        },
+        {
+          "t": "Backups",
+          "d": "Stowmark, encrypted and immutable in AWS S3"
+        }
+      ]
+    },
+    "hooks": {
+      "name": "php-git-hooks",
+      "text": "My open source library of Git hooks for PHP projects.",
+      "url": "https://github.com/bruli/php-git-hooks",
+      "stats": [
+        {
+          "n": "375,000+",
+          "t": "downloads on Packagist"
+        },
+        {
+          "n": "650+",
+          "t": "stars on GitHub"
+        }
+      ]
+    },
+    "moreHeading": "Smaller tools",
+    "more": [
+      {
+        "n": "myCalendar",
+        "d": "Sends the daily and weekly agenda from Google Calendar and Google Tasks.",
+        "u": "https://github.com/bruli-lab/myCalendar"
+      },
+      {
+        "n": "go-core",
+        "d": "The CQS and event building blocks that my Go projects share.",
+        "u": "https://github.com/bruli-lab/go-core"
+      },
+      {
+        "n": "pinger",
+        "d": "Network monitoring with NATS.",
+        "u": "https://github.com/bruli-lab/pinger"
+      },
+      {
+        "n": "alerter",
+        "d": "Telegram alerts for the network monitor.",
+        "u": "https://github.com/bruli-lab/alerter"
+      },
+      {
+        "n": "pinger-exporter",
+        "d": "Prometheus metrics for the network monitor.",
+        "u": "https://github.com/bruli-lab/pinger-exporter"
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Experience",
+    "jobs": [
+      {
+        "when": "2024 – present",
+        "who": "Schwarz IT Barcelona",
+        "role": "Senior Backend Go Developer",
+        "text": "Development of the services that customers of STACKIT, the European cloud platform of Schwarz Group, use to manage their PostgreSQL, MongoDB, SQL Server and MariaDB databases. Go, gRPC and Protocol Buffers, events with NATS and the Kubernetes API.",
+        "points": [
+          "Promoted the contract system used by all the internal services of the area, which reduces the dependencies between them.",
+          "Introducing hexagonal architecture and DDD gradually, to decouple the services from the infrastructure and make them more testable."
+        ]
+      },
+      {
+        "when": "2021 – 2023",
+        "who": "World Mobile Group",
+        "role": "Senior Backend Go Developer",
+        "text": "Internal services of a mobile network operator, as Go microservices: user balances, connection to cell towers and processing of the data needed for communications. Worked with decentralised identity (DID), encryption and recording data on a blockchain.",
+        "points": []
+      },
+      {
+        "when": "2017 – 2020",
+        "who": "Freelance",
+        "role": "Backend Developer",
+        "text": "Projects for several clients, mainly in Go and in some cases in PHP: microservices, REST and GraphQL APIs, and consumers with RabbitMQ and MQTT.",
+        "points": []
+      },
+      {
+        "when": "2015 – 2016",
+        "who": "letgo",
+        "role": "Backend Developer",
+        "text": "Backend development in PHP, mainly REST APIs with Symfony.",
+        "points": []
+      }
+    ],
+    "otherHeading": "Also",
+    "other": [
+      {
+        "t": "2020 – 2024",
+        "d": "Senior backend roles at atSistemas, Whalar, Ritmo and Paack."
+      },
+      {
+        "t": "2003 – 2017",
+        "d": "Backend and web development at Enables Concierge, Nektria, Akamon Entertainment, Texyon Games, Atrápalo and SoyFreelance.es, and data protection audits and software at ALDIA Gestión."
+      }
+    ],
+    "educationHeading": "Education and languages",
+    "education": [
+      {
+        "t": "2024 – present",
+        "d": "Higher vocational diploma in Web Application Development (DAW), Institut Obert de Catalunya. In progress."
+      },
+      {
+        "t": "1997 – 2005",
+        "d": "Diploma in Public Administration and Management, Universitat Jaume I."
+      },
+      {
+        "t": "Languages",
+        "d": "Spanish and Catalan, native. English, B2."
+      }
+    ]
+  },
+  "skills": {
+    "heading": "What I work with",
+    "first": {
+      "t": "Go",
+      "d": "My main language, at work and in my own projects. I also have years of PHP with Symfony behind me, and use Bash."
+    },
+    "groups": [
+      {
+        "t": "Architecture",
+        "d": "Microservices, DDD, hexagonal, CQRS, event-driven, event sourcing"
+      },
+      {
+        "t": "APIs",
+        "d": "REST, gRPC and Protocol Buffers, GraphQL"
+      },
+      {
+        "t": "Data",
+        "d": "PostgreSQL, MySQL, MongoDB, Redis, InfluxDB"
+      },
+      {
+        "t": "Messaging",
+        "d": "NATS, RabbitMQ, MQTT, Google Pub/Sub, AWS SQS and SNS"
+      },
+      {
+        "t": "Cloud and DevOps",
+        "d": "Kubernetes, Docker, AWS, GCP, Terraform, Ansible, Argo CD, Helm, GitHub Actions"
+      },
+      {
+        "t": "Observability",
+        "d": "OpenTelemetry, Prometheus, Grafana, Loki, Tempo"
+      },
+      {
+        "t": "Testing",
+        "d": "TDD, Testcontainers, mutation testing with Gremlins, Playwright"
+      },
+      {
+        "t": "Security",
+        "d": "nuclei, Trivy, govulncheck"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Let's talk about Go",
+    "text": "Write to me about backend work in Go, or about any of these projects.",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "email": "brulics@gmail.com"
+  }
+}
