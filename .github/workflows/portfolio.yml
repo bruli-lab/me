@@ -2,7 +2,7 @@ name: Portfolio
 
 on:
   push:
-    branches: [master]
+    branches: [main]
     paths: ["web/**", ".github/workflows/portfolio.yml"]
   pull_request:
     paths: ["web/**", ".github/workflows/portfolio.yml"]
@@ -30,7 +30,7 @@ jobs:
           path: web/dist
 
   deploy:
-    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
