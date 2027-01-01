@@ -1,0 +1,315 @@
+{
+  "languageName": "Català",
+  "title": "Pablo Braulio, backend en Go",
+  "name": "Pablo Braulio Escribá",
+  "nav": {
+    "experience": "Experiència",
+    "skills": "Tecnologies",
+    "projects": "Projectes",
+    "contact": "Contacte"
+  },
+  "hero": {
+    "heading": "Desenvolupador backend sènior en Go, especialitzat en sistemes distribuïts",
+    "lead": "Soc Pablo Braulio i tinc més de 20 anys d'experiència. Actualment desenvolupo els serveis de bases de dades de STACKIT, la plataforma cloud del Grup Schwarz. Dissenyo programari desacoblat, testejable i fàcil de mantenir, amb arquitectura hexagonal, DDD i sistemes orientats a esdeveniments.",
+    "where": "Sabadell, Barcelona. En remot o híbrid.",
+    "cta": "Veure la meva experiència",
+    "mail": "Escriu-me",
+    "picture": "Il·lustració d'un backend: una API, serveis que comparteixen esdeveniments i les seves bases de dades",
+    "api": "API",
+    "service": "Servei",
+    "events": "Esdeveniments"
+  },
+  "demo": {
+    "picture": "Il·lustració d'un bonsai en un test esmaltat blau, amb un sensor de sòl i un tub de reg",
+    "sensor": "Sensor ESP32",
+    "valve": "Vàlvula Raspberry Pi",
+    "moisture": "Humitat del sòl",
+    "night": "Nit",
+    "rain": "Pluja",
+    "note": "Mou el control. Són les regles principals del meu servei de reg, simplificades.",
+    "results": {
+      "rain": "No es rega. Està plovent.",
+      "wet": "No es rega. El sòl és prou humit.",
+      "model": "Decideix el model predictiu, segons la rapidesa amb què s'assecarà el sòl.",
+      "night": "No es rega fins al matí.",
+      "dry": "Es rega ara, durant 20 segons."
+    }
+  },
+  "projects": {
+    "heading": "Projectes personals",
+    "code": "Codi font",
+    "site": "Web",
+    "stowmark": {
+      "name": "Stowmark",
+      "tag": "Open source, Apache 2.0",
+      "text": "Eina de còpies de seguretat per a la línia d'ordres, escrita en Go. Fa snapshots dels teus directoris i desa cada fitxer una sola vegada, encara que aparegui en molts snapshots. Està en desenvolupament actiu.",
+      "figure": "Dos snapshots d'una carpeta que comparteixen els fitxers que no han canviat",
+      "monday": "Snapshot de dilluns",
+      "tuesday": "Snapshot de dimarts",
+      "store": "Repositori",
+      "stored": "Sis fitxers, quatre de desats",
+      "points": [
+        {
+          "t": "On tu vulguis",
+          "d": "Disc local, SSH, SMB, WebDAV, S3 o Google Cloud Storage."
+        },
+        {
+          "t": "Privat",
+          "d": "Xifratge opcional al teu equip, abans de pujar res, amb rotació de claus."
+        },
+        {
+          "t": "Difícil de perdre",
+          "d": "Polítiques de retenció, comprovació d'integritat i emmagatzematge WORM opcional, perquè ningú pugui canviar ni esborrar una còpia abans d'hora."
+        },
+        {
+          "t": "Un producte complet",
+          "d": "Versions per a Linux i Windows, paquets Debian, imatge de contenidor, consola de terminal i stack d'observabilitat."
+        }
+      ],
+      "links": [
+        {
+          "t": "Web",
+          "u": "https://stowmark.dev"
+        },
+        {
+          "t": "Codi font",
+          "u": "https://github.com/bruli-lab/stowmark"
+        },
+        {
+          "t": "Consola de terminal",
+          "u": "https://github.com/bruli-lab/stowmark-console"
+        },
+        {
+          "t": "Stack d'observabilitat",
+          "u": "https://github.com/bruli-lab/stowmark-observability"
+        }
+      ]
+    },
+    "water": {
+      "name": "Reg intel·ligent per a bonsais",
+      "text": "Un sistema distribuït, des del sensor al sòl fins a la decisió d'obrir una vàlvula. Cada 15 minuts revisa cada zona i calcula si necessita aigua i durant quant de temps. Si falla un sensor, recorre a un reg de seguretat.",
+      "flow": [
+        {
+          "t": "Mesurar",
+          "d": "Sensors ESP32, en una placa dissenyada per mi, mesuren la humitat i la temperatura del sòl.",
+          "l": "",
+          "u": ""
+        },
+        {
+          "t": "Recollir",
+          "d": "Un pipeline rep els esdeveniments de NATS i les previsions del temps, i els desa a InfluxDB.",
+          "l": "Pipeline de dades",
+          "u": "https://github.com/bruli-lab/waterSystem-data-pipeline"
+        },
+        {
+          "t": "Decidir",
+          "d": "Un servei en Go aplica les regles i un model que prediu com s'assecarà el sòl i que es reentrena automàticament.",
+          "l": "Servei de decisió",
+          "u": "https://github.com/bruli-lab/waterSystem-ml"
+        },
+        {
+          "t": "Regar",
+          "d": "Un controlador en Go, sobre Raspberry Pi, gestiona les zones, els programes i l'adob.",
+          "l": "Controlador",
+          "u": "https://github.com/bruli-lab/raspberryWaterSystem"
+        },
+        {
+          "t": "Explicar",
+          "d": "Un informe diari i un servidor MCP només de lectura, per preguntar a Claude què ha passat amb el reg.",
+          "l": "Agent",
+          "u": "https://github.com/bruli-lab/watersystem-agent"
+        }
+      ]
+    },
+    "records": {
+      "name": "myRecordCollection",
+      "text": "Aplicació web en Go i PostgreSQL per gestionar una col·lecció de discos, amb comptes d'usuari i catàleg integrat amb MusicBrainz i Discogs. Té traces d'OpenTelemetry, tests funcionals i mutation testing, i funciona al meu propi clúster.",
+      "private": "Repositori privat"
+    },
+    "bonsai": {
+      "name": "bonsaiKeeper",
+      "text": "Aplicació web en Go i PostgreSQL per cuidar una col·lecció de bonsais des del mòbil: inventari, fotos, plans de cures, recordatoris i historial de cada arbre. Fa servir l'API de Claude per suggerir un diagnòstic a partir de fotos.",
+      "url": "https://github.com/bruli-lab/bonsaikeeper"
+    },
+    "cluster": {
+      "name": "El clúster de les meves aplicacions",
+      "text": "Un clúster K3s de tres nodes en alta disponibilitat, on executo els meus projectes. L'instal·lo amb Ansible i desplego amb GitOps.",
+      "nodes": "Tres nodes K3s",
+      "layers": [
+        {
+          "t": "Desplegament",
+          "d": "Argo CD"
+        },
+        {
+          "t": "Secrets",
+          "d": "HashiCorp Vault"
+        },
+        {
+          "t": "Emmagatzematge",
+          "d": "Longhorn"
+        },
+        {
+          "t": "Observabilitat",
+          "d": "Prometheus, Grafana, Loki, Tempo"
+        },
+        {
+          "t": "Còpies de seguretat",
+          "d": "Stowmark, xifrades i immutables a AWS S3"
+        }
+      ]
+    },
+    "hooks": {
+      "name": "php-git-hooks",
+      "text": "La meva llibreria open source de hooks de Git per a projectes PHP.",
+      "url": "https://github.com/bruli/php-git-hooks",
+      "stats": [
+        {
+          "n": "+375.000",
+          "t": "descàrregues a Packagist"
+        },
+        {
+          "n": "+650",
+          "t": "estrelles a GitHub"
+        }
+      ]
+    },
+    "moreHeading": "Eines més petites",
+    "more": [
+      {
+        "n": "myCalendar",
+        "d": "Envia l'agenda diària i setmanal de Google Calendar i Google Tasks.",
+        "u": "https://github.com/bruli-lab/myCalendar"
+      },
+      {
+        "n": "go-core",
+        "d": "Les peces comunes de CQS i esdeveniments que comparteixen els meus projectes en Go.",
+        "u": "https://github.com/bruli-lab/go-core"
+      },
+      {
+        "n": "pinger",
+        "d": "Monitoratge de xarxa amb NATS.",
+        "u": "https://github.com/bruli-lab/pinger"
+      },
+      {
+        "n": "alerter",
+        "d": "Avisos per Telegram del monitor de xarxa.",
+        "u": "https://github.com/bruli-lab/alerter"
+      },
+      {
+        "n": "pinger-exporter",
+        "d": "Mètriques de Prometheus del monitor de xarxa.",
+        "u": "https://github.com/bruli-lab/pinger-exporter"
+      }
+    ]
+  },
+  "experience": {
+    "heading": "Experiència",
+    "jobs": [
+      {
+        "when": "2024 – actualitat",
+        "who": "Schwarz IT Barcelona",
+        "role": "Senior Backend Go Developer",
+        "text": "Desenvolupament dels serveis amb què els clients de STACKIT, la plataforma cloud europea del Grup Schwarz, gestionen les seves bases de dades PostgreSQL, MongoDB, SQL Server i MariaDB. Go, gRPC i Protocol Buffers, esdeveniments amb NATS i l'API de Kubernetes.",
+        "points": [
+          "Vaig impulsar el sistema de contractes que fan servir tots els serveis interns de l'àrea, i que redueix les dependències entre ells.",
+          "Introdueixo arquitectura hexagonal i DDD de manera gradual, per desacoblar els serveis de la infraestructura i fer-los més testejables."
+        ]
+      },
+      {
+        "when": "2021 – 2023",
+        "who": "World Mobile Group",
+        "role": "Senior Backend Go Developer",
+        "text": "Serveis interns d'una operadora de telefonia mòbil, amb microserveis en Go: saldo dels usuaris, connexió a les antenes i tractament de les dades necessàries per a les comunicacions. Vaig treballar amb identitat descentralitzada (DID), xifratge i registre de dades en blockchain.",
+        "points": []
+      },
+      {
+        "when": "2017 – 2020",
+        "who": "Freelance",
+        "role": "Backend Developer",
+        "text": "Projectes per a diversos clients, principalment en Go i en alguns casos en PHP: microserveis, APIs REST i GraphQL, i consumers amb RabbitMQ i MQTT.",
+        "points": []
+      },
+      {
+        "when": "2015 – 2016",
+        "who": "letgo",
+        "role": "Backend Developer",
+        "text": "Desenvolupament backend en PHP, principalment APIs REST amb Symfony.",
+        "points": []
+      }
+    ],
+    "otherHeading": "També",
+    "other": [
+      {
+        "t": "2020 – 2024",
+        "d": "Backend sènior a atSistemas, Whalar, Ritmo i Paack."
+      },
+      {
+        "t": "2003 – 2017",
+        "d": "Desenvolupament backend i web a Enables Concierge, Nektria, Akamon Entertainment, Texyon Games, Atrápalo i SoyFreelance.es, i auditories de protecció de dades i desenvolupament de programari a ALDIA Gestión."
+      }
+    ],
+    "educationHeading": "Formació i idiomes",
+    "education": [
+      {
+        "t": "2024 – actualitat",
+        "d": "Grau Superior en Desenvolupament d'Aplicacions Web (DAW), Institut Obert de Catalunya. En curs."
+      },
+      {
+        "t": "1997 – 2005",
+        "d": "Diplomatura en Gestió i Administració Pública, Universitat Jaume I."
+      },
+      {
+        "t": "Idiomes",
+        "d": "Castellà i català, natius. Anglès, B2."
+      }
+    ]
+  },
+  "skills": {
+    "heading": "Amb què treballo",
+    "first": {
+      "t": "Go",
+      "d": "El meu llenguatge principal, a la feina i als meus projectes. També tinc anys d'experiència en PHP amb Symfony, i faig servir Bash."
+    },
+    "groups": [
+      {
+        "t": "Arquitectura",
+        "d": "Microserveis, DDD, hexagonal, CQRS, event-driven, event sourcing"
+      },
+      {
+        "t": "APIs",
+        "d": "REST, gRPC i Protocol Buffers, GraphQL"
+      },
+      {
+        "t": "Dades",
+        "d": "PostgreSQL, MySQL, MongoDB, Redis, InfluxDB"
+      },
+      {
+        "t": "Missatgeria",
+        "d": "NATS, RabbitMQ, MQTT, Google Pub/Sub, AWS SQS i SNS"
+      },
+      {
+        "t": "Cloud i DevOps",
+        "d": "Kubernetes, Docker, AWS, GCP, Terraform, Ansible, Argo CD, Helm, GitHub Actions"
+      },
+      {
+        "t": "Observabilitat",
+        "d": "OpenTelemetry, Prometheus, Grafana, Loki, Tempo"
+      },
+      {
+        "t": "Testing",
+        "d": "TDD, Testcontainers, mutation testing amb Gremlins, Playwright"
+      },
+      {
+        "t": "Seguretat",
+        "d": "nuclei, Trivy, govulncheck"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Parlem de Go",
+    "text": "Escriu-me per parlar de feina backend en Go o de qualsevol d'aquests projectes.",
+    "copy": "Copia l'adreça",
+    "copied": "Copiada",
+    "email": "brulics@gmail.com"
+  }
+}
